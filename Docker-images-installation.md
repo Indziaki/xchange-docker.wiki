@@ -1,8 +1,34 @@
+
 # System Requirements
 
 * Docker lastest https://www.docker.com/products/docker-desktop
 * SQL Management Studio https://docs.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver15
 * Postman https://www.postman.com/downloads/
+
+# Install SQL container **IMPORTANT DO THIS AT FIRST**
+
+1. Open a terminal window and paste the following command
+`docker run -e "ACCEPT_EULA=Y" -e "SA_PASSWORD=xchange_2021" -p 1433:1433 -d mcr.microsoft.com/mssql/server:2019-latest`
+2. If it doesn't run, try first the following command 
+`docker pull mcr.microsoft.com/mssql/server`
+3. The container will start automatically
+4. Ensure the port is `172.17.0.2` with the command `docker inspect container_name` where container_name is the name of the container in docker desktop
+5. Go to the bak file location with command `cd path_of_bak_file` and copy the bak file into the docker container with the following command: 
+`docker cp xchange.bak container_name:/var/opt/mssql/data/xchange.bak` where container_name is the name of the container in docker desktop
+6. Open SQL server management studio. When asking for connection, place the server name localhost, the user sa and the password xchange_2021
+7. Right click on **Database** folder and select **New Database**
+8. In Databse name field put **xchange** and click OK
+9. Ensure xchange database is showing on database folder, if not, try refreshing the folder
+10. Right click over xchange database and select `Tasks > Restore > Database`
+11. On Restore window, select Device as source and click the select file button `...`
+12. On backup device window select Add button and go to location `/var/opt/mssql/data`
+13. Select the `xchange.bak` file we previously put into container and click Ok in both windows
+14. In Restore window select Options tab
+15. Check `Overwrite the existing database (WITH REPLACE)` option as Restore options and click OK
+16. The restore will finish with success and database must be loaded with contents, if not, please share the error message.
+
+
+***
 
 # Docker import images
 1. Download docker image files and don't unzip
@@ -22,6 +48,7 @@
 
 ***
 
+
 # Test the API
 We need to use Postman for testing the endpoints
 
@@ -40,7 +67,7 @@ We need to use Postman for testing the endpoints
 
 # Open SQL database
 1. Open SQL Server Management Studio
-2. When asking for connection, place the server name localhost, the user sa and the password provided in the Telegram chat
+2. When asking for connection, place the server name localhost, the user sa and the password xchange_2021
 3. Navigate inside Databases and open xchange database and tables, there will be users and groups tables.
 
 ***
